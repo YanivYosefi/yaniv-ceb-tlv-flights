@@ -3,179 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>סיבו → תל אביב | אופציות טיסה</title>
+<title>סיבו → תל אביב | טיסות</title>
 <style>
   :root{
-    --bg:#0f1115; --card:#171a21; --card2:#1d212a; --border:#2a2f3a;
-    --text:#eef0f4; --sub:#9aa3b2; --green:#3ddc84; --gold:#f5c542;
-    --red:#ff6b6b; --blue:#5b9bff;
+    --bg:#0f1115; --card:#171a21; --border:#2a2f3a;
+    --text:#eef0f4; --sub:#9aa3b2; --green:#3ddc84; --blue:#5b9bff;
   }
   *{box-sizing:border-box;}
   body{
     margin:0; background:var(--bg); color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    padding:20px 14px 60px;
+    padding:16px 14px 40px;
   }
   .wrap{max-width:640px; margin:0 auto;}
-  header{text-align:center; margin-bottom:22px;}
-  header h1{font-size:22px; margin:0 0 6px;}
-  header p{color:var(--sub); font-size:14px; margin:0;}
-  .badge-row{display:flex; justify-content:center; gap:8px; margin-top:14px; flex-wrap:wrap;}
-  .badge{background:var(--card2); border:1px solid var(--border); border-radius:20px; padding:6px 14px; font-size:12.5px; color:var(--sub);}
-  .card{
-    background:var(--card); border:1px solid var(--border); border-radius:16px;
-    padding:18px; margin-bottom:16px; position:relative; overflow:hidden;
+  h1{font-size:17px; margin:0 0 14px; color:var(--sub); font-weight:600; text-align:center;}
+  .item{
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:14px 16px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:12px;
   }
-  .card.best{border-color:var(--green); box-shadow:0 0 0 1px var(--green) inset;}
-  .card.skip{opacity:.6;}
-  .rank{
-    position:absolute; top:0; right:0; background:var(--card2); color:var(--sub);
-    font-size:11px; padding:4px 12px; border-bottom-left-radius:10px; border-left:1px solid var(--border); border-bottom:1px solid var(--border);
+  .item.best{border-color:var(--green);}
+  .info{flex:1;}
+  .date{font-size:15px; font-weight:700;}
+  .time{font-size:13px; color:var(--sub); margin-top:2px;}
+  .flight{font-size:12.5px; color:var(--sub); margin-top:2px;}
+  .price{font-size:19px; font-weight:800; white-space:nowrap; margin-right:6px;}
+  .go{
+    display:block; background:var(--blue); color:#fff; text-decoration:none;
+    padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700; text-align:center; margin-top:8px;
   }
-  .card.best .rank{background:var(--green); color:#06210f; font-weight:700;}
-  .top-line{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:4px; margin-top:8px;}
-  .price{font-size:28px; font-weight:800;}
-  .price small{font-size:13px; font-weight:500; color:var(--sub);}
-  .duration{font-size:14px; color:var(--sub); text-align:left;}
-  .duration b{color:var(--text); font-size:15px;}
-  .tag{
-    display:inline-block; font-size:11.5px; padding:2px 9px; border-radius:12px;
-    margin:8px 0 12px; font-weight:600;
-  }
-  .tag.good{background:rgba(61,220,132,.15); color:var(--green);}
-  .tag.warn{background:rgba(245,197,66,.15); color:var(--gold);}
-  .tag.bad{background:rgba(255,107,107,.15); color:var(--red);}
-  .airline{font-size:13.5px; color:var(--sub); margin-bottom:12px;}
-  .legs{border-top:1px dashed var(--border); padding-top:12px; margin-top:4px;}
-  .leg{display:flex; gap:10px; font-size:13.5px; margin-bottom:6px; align-items:baseline;}
-  .leg .ico{width:16px; text-align:center; flex-shrink:0;}
-  .leg .txt{flex:1; line-height:1.5;}
-  .leg .dur{color:var(--sub); font-size:12px; white-space:nowrap;}
-  .layover{font-size:12.5px; color:var(--gold); padding-right:26px; margin:2px 0 8px;}
-  .layover.long{color:var(--red);}
-  .note{font-size:12.5px; color:var(--sub); margin-top:10px; line-height:1.5;}
-  .btn{
-    display:block; text-align:center; background:var(--blue); color:#fff;
-    text-decoration:none; padding:12px; border-radius:10px; font-weight:700;
-    font-size:14.5px; margin-top:14px;
-  }
-  .btn:active{opacity:.8;}
-  footer{text-align:center; color:var(--sub); font-size:12px; margin-top:30px; line-height:1.7;}
-  footer b{color:var(--text);}
+  .side{display:flex; flex-direction:column; align-items:flex-end;}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>✈️ סיבו (CEB) → תל אביב (TLV)</h1>
-    <p>יוצא 1/8 · מגיע 2/8 · מזוודה 20 ק"ג כלולה בכל האופציות</p>
-    <div class="badge-row">
-      <span class="badge">🧳 עם מזוודה</span>
-      <span class="badge">💰 זול מהסוכן ($1,050)</span>
-      <span class="badge">📅 מגיע עד 2/8</span>
-    </div>
-  </header>
+  <h1>סיבו (CEB) → תל אביב (TLV)</h1>
 
-  <div class="card best">
-    <div class="rank">✅ מומלץ</div>
-    <div class="top-line">
-      <div class="price">$733 <small>(2,420 ₪)</small></div>
-      <div class="duration"><b>24ש 15ד</b><br>סה"כ</div>
+  <div class="item best">
+    <div class="info">
+      <div class="date">1/8 → 2/8</div>
+      <div class="time">19:20 → 14:35 · 24 שעות · 2 עצירות</div>
+      <div class="flight">Cathay Pacific + Ethiopian</div>
     </div>
-    <span class="tag good">2 עצירות · כרטיס מוגן · הכי זול</span>
-    <div class="airline">Cathay Pacific + Ethiopian Airlines</div>
-    <div class="note" style="margin-top:0;margin-bottom:10px;background:rgba(91,155,255,.12);padding:10px 12px;border-radius:8px;color:var(--text);">
-      📌 <b>אותה טיסה בדיוק, אותו מחיר, כל יום בטווח שלך.</b> תבחר תאריך יציאה נוח לך:
+    <div class="side">
+      <div class="price">$733</div>
+      <a class="go" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-08-01%20with%20Cathay%20Pacific" target="_blank">קישור</a>
     </div>
-    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
-      <span class="badge" style="border-color:var(--green);color:var(--green);">יציאה 27/7 → הגעה 28/7</span>
-      <span class="badge" style="border-color:var(--green);color:var(--green);">יציאה 30/7 → הגעה 31/7</span>
-      <span class="badge" style="border-color:var(--green);color:var(--green);">יציאה 1/8 → הגעה 2/8</span>
-    </div>
-    <div class="legs">
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 1:</b> סיבו 19:20 → הונג קונג 22:15</span><span class="dur">2ש55</span></div>
-      <div class="layover">⏸ עצירה בהונג קונג — 2ש10</div>
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 2, 00:25:</b> הונג קונג → אדיס אבבה 05:40</span><span class="dur">10ש15</span></div>
-      <div class="layover">⏸ עצירה באדיס אבבה — 4ש45</div>
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 2, 10:25:</b> אדיס אבבה → תל אביב 14:35</span><span class="dur">4ש10</span></div>
-    </div>
-    <div class="note">לוח הזמנים זהה בכל תאריך — רק היום הראשון והשני זזים יחד. לדוגמה: יציאה 1/8 19:20 ← הגעה 2/8 14:35.</div>
-    <a class="btn" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-08-01%20with%20Cathay%20Pacific" target="_blank">בדוק ותזמין — יציאה 1/8 →</a>
-    <a class="btn" style="background:var(--card2);border:1px solid var(--border);margin-top:8px;" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-07-30%20with%20Cathay%20Pacific" target="_blank">בדוק ותזמין — יציאה 30/7 →</a>
-    <a class="btn" style="background:var(--card2);border:1px solid var(--border);margin-top:8px;" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-07-27%20with%20Cathay%20Pacific" target="_blank">בדוק ותזמין — יציאה 27/7 →</a>
   </div>
 
-  <div class="card">
-    <div class="rank">2</div>
-    <div class="top-line">
-      <div class="price">$746 <small>(2,463 ₪)</small></div>
-      <div class="duration"><b>28ש 10ד</b><br>סה"כ</div>
+  <div class="item best">
+    <div class="info">
+      <div class="date">30/7 → 31/7</div>
+      <div class="time">19:20 → 14:35 · 24 שעות · 2 עצירות</div>
+      <div class="flight">Cathay Pacific + Ethiopian</div>
     </div>
-    <span class="tag warn">3 עצירות · פחות משתלם מ-#1</span>
-    <div class="airline">Philippine Airlines + Ethiopian Airlines</div>
-    <div style="margin-bottom:12px;">
-      <span class="badge" style="border-color:var(--gold);color:var(--gold);">יציאה 1/8 → הגעה 2/8</span>
+    <div class="side">
+      <div class="price">$733</div>
+      <a class="go" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-07-30%20with%20Cathay%20Pacific" target="_blank">קישור</a>
     </div>
-    <div class="legs">
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 1:</b> סיבו 15:25 → מנילה 16:45</span><span class="dur">1ש20</span></div>
-      <div class="layover">⏸ מנילה — 3ש00</div>
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 1:</b> מנילה 19:45 → סינגפור 23:35</span><span class="dur">3ש50</span></div>
-      <div class="layover">⏸ סינגפור — 2ש25 (עד 02:00 בלילה)</div>
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 2, 02:00:</b> סינגפור → אדיס אבבה 05:50</span><span class="dur">8ש50</span></div>
-      <div class="layover">⏸ אדיס אבבה — 4ש35</div>
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 2, 10:25:</b> אדיס אבבה → תל אביב 14:35</span><span class="dur">4ש10</span></div>
-    </div>
-    <a class="btn" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-08-01%20with%20Philippine%20Airlines" target="_blank">בדוק ותזמין — יציאה 1/8 →</a>
   </div>
 
-  <div class="card">
-    <div class="rank">3</div>
-    <div class="top-line">
-      <div class="price">$836 <small>(2,758 ₪)</small></div>
-      <div class="duration"><b>29ש 05ד</b><br>סה"כ</div>
+  <div class="item best">
+    <div class="info">
+      <div class="date">27/7 → 28/7</div>
+      <div class="time">19:20 → 14:35 · 24 שעות · 2 עצירות</div>
+      <div class="flight">Cathay Pacific + Ethiopian</div>
     </div>
-    <span class="tag warn">2 עצירות · עצירה ארוכה במנילה</span>
-    <div class="airline">Philippine Airlines + Etihad Airways</div>
-    <div style="margin-bottom:12px;">
-      <span class="badge" style="border-color:var(--gold);color:var(--gold);">יציאה 1/8 → הגעה 2/8</span>
+    <div class="side">
+      <div class="price">$733</div>
+      <a class="go" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-07-27%20with%20Cathay%20Pacific" target="_blank">קישור</a>
     </div>
-    <div class="legs">
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 1:</b> סיבו 05:45 → מנילה 07:05</span><span class="dur">1ש20</span></div>
-      <div class="layover long">⏸ מנילה — 12 שעות (יום שלם בעיר!)</div>
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 1, 19:05:</b> מנילה → אבו דאבי 00:35</span><span class="dur">9ש30</span></div>
-      <div class="layover">⏸ אבו דאבי — 2ש50</div>
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 2, 03:25:</b> אבו דאבי → תל אביב 05:50</span><span class="dur">3ש25</span></div>
-    </div>
-    <div class="note">יוצא הכי מוקדם ביום (05:45), נוחת הכי מוקדם (05:50 בבוקר). מתאים אם בא לו יום חופשי במנילה בדרך.</div>
-    <a class="btn" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-08-01%20with%20Etihad%20Airways" target="_blank">בדוק ותזמין — יציאה 1/8 →</a>
   </div>
 
-  <div class="card skip">
-    <div class="rank">4 · לא מומלץ</div>
-    <div class="top-line">
-      <div class="price">$932 <small>(3,077 ₪)</small></div>
-      <div class="duration"><b>29ש 45ד</b><br>סה"כ</div>
+  <div class="item">
+    <div class="info">
+      <div class="date">1/8 → 2/8</div>
+      <div class="time">15:25 → 14:35 · 28 שעות · 3 עצירות</div>
+      <div class="flight">Philippine Airlines + Ethiopian</div>
     </div>
-    <span class="tag bad">2 עצירות · גרוע מ-#3 בכל פרמטר</span>
-    <div class="airline">Philippine Airlines + Emirates + flydubai</div>
-    <div style="margin-bottom:12px;">
-      <span class="badge" style="border-color:var(--red);color:var(--red);">יציאה 1/8 → הגעה 2/8</span>
+    <div class="side">
+      <div class="price">$746</div>
+      <a class="go" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-08-01%20with%20Philippine%20Airlines" target="_blank">קישור</a>
     </div>
-    <div class="legs">
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 1:</b> סיבו 11:35 → מנילה 13:00</span><span class="dur">1ש25</span></div>
-      <div class="layover long">⏸ מנילה — 14ש25 (יותר ויקר מ-#3)</div>
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 2, 03:25:</b> מנילה → דובאי 08:05</span><span class="dur">8ש40</span></div>
-      <div class="layover">⏸ דובאי — 1ש45</div>
-      <div class="leg"><span class="ico">✈️</span><span class="txt"><b>יום 2, 09:50:</b> דובאי → תל אביב 12:20</span><span class="dur">3ש30</span></div>
-    </div>
-    <a class="btn" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-08-01%20with%20Emirates" target="_blank">בדוק ותזמין — יציאה 1/8 →</a>
   </div>
 
-  <footer>
-    כל המחירים כוללים מזוודה 20 ק"ג · מול <b>$1,050</b> שנתן הסוכן<br>
-    אין לגוגל טיסות קישור ישיר לטיסה בודדת — הקישורים פותחים את החיפוש עם שם החברה, כדי שיעלה קודם<br>
-    נבנה עבור טיסת <b>1/8 → 2/8</b> · מסיבו לתל אביב
-  </footer>
+  <div class="item">
+    <div class="info">
+      <div class="date">1/8 → 2/8</div>
+      <div class="time">05:45 → 05:50 · 29 שעות · 2 עצירות</div>
+      <div class="flight">Philippine Airlines + Etihad</div>
+    </div>
+    <div class="side">
+      <div class="price">$836</div>
+      <a class="go" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-08-01%20with%20Etihad%20Airways" target="_blank">קישור</a>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="info">
+      <div class="date">1/8 → 2/8</div>
+      <div class="time">11:35 → 12:20 · 30 שעות · 2 עצירות</div>
+      <div class="flight">Philippine Airlines + Emirates</div>
+    </div>
+    <div class="side">
+      <div class="price">$932</div>
+      <a class="go" href="https://www.google.com/travel/flights?q=flights%20from%20CEB%20to%20TLV%20on%202026-08-01%20with%20Emirates" target="_blank">קישור</a>
+    </div>
+  </div>
+
 </div>
 </body>
 </html>
